@@ -43,10 +43,10 @@ The same reset is applied during collection and replay, preventing membrane volt
 During replay, node states are detached every `sequence_length` transitions:
 
 $$
-s_{kL}\leftarrow \mathrm{stopgrad}(s_{kL}), \qquad L=\texttt{sequence\_length}.
+s_{kL}\leftarrow \mathrm{stopgrad}(s_{kL}).
 $$
 
-Here $L$ is the TBPTT window length and $kL$ denotes each window boundary. $\mathrm{stopgrad}$ keeps the current numerical state but cuts its connection to the preceding computation graph.
+Here $L$ is the TBPTT window length configured by `agent.params.sequence_length`, and $kL$ denotes each window boundary. $\mathrm{stopgrad}$ keeps the current numerical state but cuts its connection to the preceding computation graph.
 
 Increasing `sequence_length` allows longer temporal credit assignment at a higher memory cost.
 
