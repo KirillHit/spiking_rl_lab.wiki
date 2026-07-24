@@ -4,19 +4,19 @@ Hydra composes the root configuration from focused groups under `src/spiking_rl_
 
 ## Configuration groups
 
-| Group         | Purpose                                                    | Current entries                        |
-| ------------- | ---------------------------------------------------------- | -------------------------------------- |
-| `agent/`      | Algorithm and its policy/network parameters                | `reinforce`                            |
-| `env/`        | Environment backend and Gymnasium settings                 | `cartpole_v1`, `pendulum_v1`, `ant_v5` |
-| `networks/`   | Reusable node sequences                                    | `reinforce_mlp`                        |
-| `runner/`     | Mode, seed, paths, DagsHub repository                      | `base`                                 |
-| `trainer/`    | skrl trainer settings                                      | `base`                                 |
-| `optuna/`     | Planned search space                                       | `base`                                 |
-| `experiment/` | Complete configurations retained as reproducible baselines | `reinforce_cartpole_ann`               |
+| Group         | Purpose                                                    |
+| ------------- | ---------------------------------------------------------- |
+| `agent/`      | Algorithm and its policy/network parameters                |
+| `env/`        | Environment backend and Gymnasium settings                 |
+| `networks/`   | Reusable node sequences                                    |
+| `runner/`     | Mode, seed, paths, DagsHub repository                      |
+| `trainer/`    | skrl trainer settings                                      |
+| `optuna/`     | Planned search space                                       |
+| `experiment/` | Complete configurations retained as reproducible baselines |
 
 `config.yaml` should remain a composition root. Put reusable defaults in their group and complete configurations worth retaining in `experiment/`.
 
-The entries above are the presets currently present in the repository, not a fixed set. New agents, environments, networks, runners, trainers, and experiment baselines should be added as focused files in the corresponding group.
+New agents, environments, networks, runners, trainers, and experiment baselines should be added as focused files in the corresponding group.
 
 ## Override rules
 
@@ -93,6 +93,8 @@ policy:
   name: categorical
   params: {}
 ```
+
+`reinforce_cartpole_snn` is the retained CartPole SNN baseline. It applies `population_code` to each normalized observation feature. Population coding requires inputs centered around zero with a scale of roughly one, so this preset uses `RunningStandardScaler`. The number of Gaussian-tuned neurons per feature and their width are configured by `neurons_per_feature` and `sigma`. The remaining rollout, truncated-BPTT, entropy, preprocessing, environment-parallelism, and training-budget settings are kept explicitly in the preset for reproducibility.
 
 Available standard activations are `relu`, `silu`, `sigmoid`, and `tanh`. See [Algorithms](Algorithms) for policy/action-space compatibility and spiking state behavior.
 
