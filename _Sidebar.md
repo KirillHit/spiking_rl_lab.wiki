@@ -7,7 +7,3 @@
 - [Algorithms](Algorithms)
   - [REINFORCE](REINFORCE)
 - [Development](Development)
-
----
-
-[Repository](https://github.com/KirillHit/spiking_rl_lab)
