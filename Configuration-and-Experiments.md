@@ -136,3 +136,12 @@ For results that must be repeatable:
 6. use the composed `.hydra/config.yaml` when loading a checkpoint.
 
 The runner automates items 5 and 6 for normal training runs.
+
+> [!NOTE]
+> `runner.deterministic: true` does not guarantee identical training runs across hardware,
+> CPU/CUDA devices, or dependency versions, even with the same seed. Random sampling on
+> CPU and CUDA can differ, and small floating-point differences can accumulate into
+> different policy updates and environment trajectories. For exact replay, keep the
+> hardware and software environment fixed. To compare learning quality across devices
+> or configurations, use the same set of multiple seeds and compare the distribution
+> of evaluation returns rather than a single training curve.
