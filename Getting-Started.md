@@ -70,6 +70,22 @@ uv run spiking-rl-lab \
 
 Evaluation uses `trainer.eval_timesteps` and deterministic policy actions: the categorical mode for discrete actions and the Gaussian mean for continuous actions.
 
+## Demonstrate a checkpoint
+
+Run a checkpoint continuously in one rendered environment:
+
+```bash
+uv run spiking-rl-lab \
+  experiment=ppo_ant_snn \
+  runner.mode=demo \
+  runner.checkpoint_path=/absolute/path/to/best_agent.pt \
+  runner.demo_fps=20
+```
+
+Demo mode forces `env.params.n_envs=1` and `env.params.render=true`. It advances at
+`runner.demo_fps` frames per second and runs until you press `Ctrl+C`, then closes the
+environment without training or saving checkpoints. The default is 20 FPS.
+
 ## Find outputs
 
 Hydra creates one directory per run:

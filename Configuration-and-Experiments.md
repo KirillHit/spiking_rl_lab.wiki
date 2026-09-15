@@ -120,6 +120,7 @@ An environment preset only describes the environment. It does not automatically 
 | ---------- | --------------- | ----------------------------------------------------------------- |
 | `train`    | Implemented     | Train, log artifacts, and evaluate the best checkpoint if present |
 | `evaluate` | Implemented     | Load an optional checkpoint and run for `eval_timesteps`          |
+| `demo`     | Implemented     | Render one environment continuously using a required checkpoint   |
 | `optimize` | Not implemented | Currently raises `NotImplementedError`                            |
 
 `trainer.use_parallel` selects skrl's `ParallelTrainer`. Otherwise the project uses `SequentialTrainer`.
