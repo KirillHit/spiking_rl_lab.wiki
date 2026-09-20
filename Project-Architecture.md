@@ -32,7 +32,7 @@ Application code follows a `src` layout under `src/spiking_rl_lab/`:
 | `agents/` | Learning-agent contract, registry, builder, and algorithm implementations |
 | `policies/` | Action-distribution contract, registry, builder, and adapters |
 | `networks/` | Extensible node-network assembly, node registry, tensor shapes, and explicit state utilities |
-| `configs/` | Hydra groups and retained experiment configurations |
+| `configs/` | Hydra composition root and self-contained experiment configurations |
 
 Generated runs belong in `runs/`. The fallback MLflow database belongs in `experiments/`. Neither is source code.
 
@@ -73,7 +73,7 @@ Each component family has a narrow responsibility:
 - an agent owns interaction-time state, rollout or replay storage, optimization, and algorithm-specific metrics
 - a policy converts network features into an action distribution without defining the network architecture
 - a network node transforms tensors and, when needed, exposes explicit state initialization and reset behavior
-- Hydra presets select and compose registered components without making them hard-coded defaults in the runner.
+- Hydra experiment configurations select and compose registered components without making them hard-coded defaults in the runner.
 
 This separation allows new algorithms to reuse environments, policies, and nodes, and allows new environments or neuron models to be introduced without modifying existing algorithms when their contracts are compatible. See [Development](Development) for the registration workflow.
 

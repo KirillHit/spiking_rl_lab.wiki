@@ -1,35 +1,27 @@
 # Configuration and experiments
 
-Hydra composes the root configuration from focused groups under `src/spiking_rl_lab/configs/`.
+Hydra composes the typed root configuration with one complete experiment under
+`src/spiking_rl_lab/configs/experiment/`.
 
-## Configuration groups
+## Experiment configurations
 
-| Group         | Purpose                                                    |
-| ------------- | ---------------------------------------------------------- |
-| `agent/`      | Algorithm and its policy/network parameters                |
-| `env/`        | Environment backend and Gymnasium settings                 |
-| `networks/`   | Reusable node sequences                                    |
-| `runner/`     | Mode, seed, paths, DagsHub repository                      |
-| `trainer/`    | skrl trainer settings                                      |
-| `optuna/`     | Planned search space                                       |
-| `experiment/` | Complete configurations retained as reproducible baselines |
-
-`config.yaml` should remain a composition root. Put reusable defaults in their group and complete configurations worth retaining in `experiment/`.
-
-New agents, environments, networks, runners, trainers, and experiment baselines should be added as focused files in the corresponding group.
+Each file in `experiment/` is a self-contained, reproducible setup. It defines the environment,
+agent and networks, runner, trainer, and any Optuna settings that differ from the typed defaults.
+Add a new file there when a complete setup must be retained.
 
 ## Override rules
 
-Select a group with its group name:
+Select an experiment explicitly:
 
 ```bash
-uv run spiking-rl-lab env=cartpole_v1
+uv run spiking-rl-lab experiment=ppo_pendulum_snn
 ```
 
 Override a leaf with its full dotted path:
 
 ```bash
 uv run spiking-rl-lab \
+  experiment=ppo_pendulum_snn \
   env.params.n_envs=8 \
   agent.params.rollouts=128 \
   trainer.params.timesteps=100000
@@ -39,7 +31,7 @@ Select an experiment first, then add machine-specific or temporary overrides:
 
 ```bash
 uv run spiking-rl-lab \
-  experiment=reinforce_cartpole_ann \
+  experiment=ppo_pendulum_snn \
   agent.params.device=cpu \
   runner.seed=7
 ```
@@ -94,8 +86,6 @@ policy:
   params: {}
 ```
 
-`reinforce_cartpole_snn` is the retained CartPole SNN baseline. It applies `population_code` to each normalized observation feature. Population coding requires inputs centered around zero with a scale of roughly one, so this preset uses `RunningStandardScaler`. The number of Gaussian-tuned neurons per feature and their width are configured by `neurons_per_feature` and `sigma`. The remaining rollout, truncated-BPTT, entropy, preprocessing, environment-parallelism, and training-budget settings are kept explicitly in the preset for reproducibility.
-
 Available standard activations are `relu`, `silu`, `sigmoid`, and `tanh`. See [Algorithms](Algorithms) for policy/action-space compatibility and spiking state behavior.
 
 ## Environments
@@ -112,7 +102,8 @@ params:
 
 `n_envs: 1` creates a normal Gymnasium environment. Higher values create a synchronous vector environment. The result is wrapped for skrl in both cases.
 
-An environment preset only describes the environment. It does not automatically change the agent's policy type or network output size.
+Environment settings live inside each complete experiment so that the policy type and network
+output size stay compatible with its action space.
 
 ## Runner modes
 

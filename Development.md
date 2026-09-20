@@ -59,9 +59,9 @@ Stateful nodes must also implement `initial_state` and `reset_state`. Their `for
 
 ## Add configuration
 
-Add reusable settings to the narrowest group under `src/spiking_rl_lab/configs/`. Do not grow the root `config.yaml` with component-specific parameters.
-
-Add a file under `configs/experiment/` when a complete training setup must be retained. Such a file should include the environment, agent and network, runner, and trainer values that affect results.
+Add a self-contained file under `configs/experiment/` when a complete training setup must be
+retained. It should include the environment, agent and network, runner, and trainer values that
+affect results. Keep component-specific parameters out of the root `config.yaml`.
 
 Verify composition before execution:
 

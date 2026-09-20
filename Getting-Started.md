@@ -15,45 +15,20 @@ uv sync
 
 ## Run an experiment
 
-The default command trains REINFORCE with an artificial MLP on four parallel `CartPole-v1` environments:
+Select one of the complete configurations under `configs/experiment/`:
 
 ```bash
-uv run spiking-rl-lab
+uv run spiking-rl-lab experiment=ppo_pendulum_snn
 ```
 
-The default agent uses `device: cuda`. Run the same configuration on CPU with:
-
-```bash
-uv run spiking-rl-lab agent.params.device=cpu
-```
-
-Use Hydra overrides to change individual values:
+Pass Hydra overrides on the command line to change individual values:
 
 ```bash
 uv run spiking-rl-lab \
+  experiment=ppo_pendulum_snn \
   agent.params.device=cpu \
   runner.seed=7 \
   trainer.params.timesteps=50000
-```
-
-Use a retained experiment configuration when an exact setup should be reproducible:
-
-```bash
-uv run spiking-rl-lab experiment=reinforce_cartpole_ann
-```
-
-Command-line overrides have the final say, so a frozen experiment can still be adapted to the current machine:
-
-```bash
-uv run spiking-rl-lab \
-  experiment=reinforce_cartpole_ann \
-  agent.params.device=cpu
-```
-
-Inspect the composed configuration without starting training:
-
-```bash
-uv run spiking-rl-lab --cfg job
 ```
 
 ## Evaluate a checkpoint
@@ -62,7 +37,7 @@ Training automatically evaluates `checkpoints/best_agent.pt` when skrl produced 
 
 ```bash
 uv run spiking-rl-lab \
-  experiment=reinforce_cartpole_ann \
+  experiment=ppo_pendulum_snn \
   runner.mode=evaluate \
   runner.checkpoint_path=/absolute/path/to/best_agent.pt \
   agent.params.device=cpu
@@ -113,11 +88,3 @@ If DagsHub cannot be reached, tracking falls back to `experiments/mlflow.db`. Op
 ```bash
 uv run mlflow ui --backend-store-uri sqlite:///experiments/mlflow.db
 ```
-
-## Common configuration mistakes
-
-- `env=pendulum_v1` is not a complete switch from the default experiment: Pendulum has continuous actions, while the default policy is categorical and the default network has two outputs. Pair a continuous environment with a Gaussian policy and the correct number of network outputs.
-- Rendering and vectorization may be incompatible for some Gymnasium environments. Prefer `render=false` during parallel training.
-- A checkpoint is compatible only with the same agent, policy, network shape, and preprocessing setup used to create it.
-
-See [Configuration and experiments](Configuration-and-Experiments) for the configuration model and [Algorithms](Algorithms) for policy compatibility.
