@@ -9,7 +9,7 @@ Hydra config
     ↓
 Runner
     ├── seed PyTorch/skrl
-    ├── configure MLflow/DagsHub
+    ├── configure MLflow
     ├── build environment backend → Gymnasium → skrl wrapper
     ├── build agent → policy network + action policy + optimizer
     └── build skrl trainer → train or evaluate
@@ -26,7 +26,7 @@ Application code follows a `src` layout under `src/spiking_rl_lab/`:
 | `run.py` | CLI and Hydra entry point |
 | `app/config.py` | Typed root, runner, trainer, and Optuna configuration |
 | `app/runner.py` | Training/evaluation lifecycle and checkpoint loading |
-| `app/tracking.py` | DagsHub/MLflow setup and reproducibility artifacts |
+| `app/tracking.py` | MLflow setup and reproducibility artifacts |
 | `core/` | Registry factories, validation, and project exceptions |
 | `envs/` | Environment backend contract, registry, builder, and implementations |
 | `agents/` | Learning-agent contract, registry, builder, and algorithm implementations |
@@ -34,7 +34,7 @@ Application code follows a `src` layout under `src/spiking_rl_lab/`:
 | `networks/` | Extensible node-network assembly, node registry, tensor shapes, and explicit state utilities |
 | `configs/` | Hydra composition root and self-contained experiment configurations |
 
-Generated runs belong in `runs/`. The fallback MLflow database belongs in `experiments/`. Neither is source code.
+Generated runs belong in `runs/`. The default local MLflow database belongs in `experiments/`. Neither is source code.
 
 ## Configured registries
 

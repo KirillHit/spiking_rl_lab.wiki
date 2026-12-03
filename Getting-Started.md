@@ -76,14 +76,13 @@ runs/<experiment_name>/<environment_id>/<timestamp>_<agent>/
 
 Some files appear only when the corresponding stage completes. The composed Hydra config, Git commit and uncommitted diff, hardware information, metrics, logs, and best checkpoint are also sent to MLflow when available.
 
-DagsHub is used by default. Override its repository through:
+Set `MLFLOW_TRACKING_URI` in the environment or `.env` to use an MLflow server:
 
 ```bash
-export DAGSHUB_REPO_OWNER=<owner>
-export DAGSHUB_REPO_NAME=<repository>
+export MLFLOW_TRACKING_URI=<server-url>
 ```
 
-If DagsHub cannot be reached, tracking falls back to `experiments/mlflow.db`. Open it with:
+When `MLFLOW_TRACKING_URI` is unset, tracking uses `experiments/mlflow.db`. Open it with:
 
 ```bash
 uv run mlflow ui --backend-store-uri sqlite:///experiments/mlflow.db
